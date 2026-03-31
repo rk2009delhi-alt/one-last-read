@@ -1,0 +1,128 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<!-- Norican font -->
+<link href="https://fonts.googleapis.com/css2?family=Norican&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: #ffe4e1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* wrapper */
+.wrapper {
+    position: relative;
+}
+
+/* image */
+img {
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* 💖 hidden button */
+.next-btn {
+    position: absolute;
+    right: -220px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-5deg);
+
+    font-family: 'Norican', cursive;
+    font-size: 28px;
+
+    background: #ff8fa3;
+    color: white;
+
+    padding: 12px 22px;
+    border-radius: 20px;
+    border: none;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+/* show button */
+.next-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* hover */
+.next-btn:hover {
+    background: #ff6b81;
+    transform: translateY(-50%) scale(1.05) rotate(-5deg);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎧 MUSIC -->
+<audio id="music" loop autoplay>
+    <source src="until-i-found-you.mp3" type="audio/mpeg">
+</audio>
+
+<div class="wrapper">
+
+    <img src="section7.png">
+
+    <button class="next-btn" id="btn" onclick="next()">
+        click if u ever liked me back 💖
+    </button>
+
+</div>
+
+<script>
+const music = document.getElementById("music");
+const btn = document.getElementById("btn");
+
+// start music at 27s
+music.addEventListener("loadedmetadata", () => {
+    music.currentTime = 27;
+    music.volume = 0.25;
+});
+
+// show button after 20 seconds
+setTimeout(() => {
+    btn.classList.add("show");
+}, 20000);
+
+// next section
+function next() {
+    window.location.href = "section8.html";
+}
+</script>
+
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+if (!sessionStorage.getItem("tracked_section7")) {
+    sessionStorage.setItem("tracked_section7", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📄 section 7 opened`
+        })
+    });
+}
+</script>
+
+</body>
+</html>

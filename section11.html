@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff5f5, #ffe3e3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+/* glow */
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #ffb3c1;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+}
+
+.glow2 {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #ffd6d6;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+/* container */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    text-align: center;
+}
+
+/* text */
+.line {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 0.8s ease;
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 8px 0;
+    color: #333;
+}
+
+.line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* highlight */
+.highlight {
+    color: #e63946;
+}
+
+/* ending */
+.end {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0;
+    transition: 1s;
+}
+
+.end.show {
+    opacity: 0.7;
+}
+
+/* button */
+.thank-you-btn {
+    margin-top: 40px;
+    padding: 18px 35px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    background: #9b9b9b;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: 1.5s ease;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+.thank-you-btn.show {
+    opacity: 1;
+}
+
+.thank-you-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    background: #7a7a7a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<!-- 🎧 MUSIC -->
+<audio id="music" loop autoplay>
+    <source src="entropy.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div class="line">I won’t force you for anything.</div>
+
+<div class="line">but please yaar… it’s been a month</div>
+<div class="line">since I’ve been trying</div>
+<div class="line">and I really miss you aru.</div>
+
+<div class="line">like everyday I’m just sitting with</div>
+<div class="line">regret and guilt for what I did.</div>
+
+<div class="line">I know you don’t see me the same anymore,</div>
+<div class="line highlight">but I really love you.</div>
+
+<div class="line">and if I don’t change after all this,</div>
+<div class="line">then maybe I never really did…</div>
+
+<div class="line">but I mean it.</div>
+
+<div class="line">and I know at some point</div>
+<div class="line">you felt the same too.</div>
+
+<div class="line">if there’s even a small chance,</div>
+<div class="line">let’s just talk once.</div>
+
+<div class="line">call pe… ya school mein.</div>
+
+<div class="line">we can end things on a good note,</div>
+<div class="line">whatever the conclusion is.</div>
+
+<div class="line">just… so it doesn’t stay like this.</div>
+
+<div class="end" id="end">— rishi</div>
+<button class="thank-you-btn" id="thankBtn">thank you for reading this<br>i'm sorry & i love u 💕</button>
+</div>
+
+<script>
+const lines = document.querySelectorAll(".line");
+const end = document.getElementById("end");
+const thankBtn = document.getElementById("thankBtn");
+const music = document.getElementById("music");
+
+// 🎧 SYNCED MUSIC START
+music.addEventListener("loadedmetadata", () => {
+    music.currentTime = 36; // best emotional entry
+    music.volume = 0.18;
+});
+
+
+// ✨ LINE TIMING (SYNCED FLOW)
+let i = 0;
+
+function showLines() {
+    if (i < lines.length) {
+
+        lines[i].classList.add("show");
+
+        // 💥 special pause before love line
+        if (i === 7) {
+            setTimeout(showLines, 1800);
+        }
+        // 💥 slow ending buildup
+        else if (i > 14) {
+            setTimeout(showLines, 1400);
+        }
+        else {
+            setTimeout(showLines, 1000);
+        }
+
+        i++;
+    } else {
+        setTimeout(() => {
+            end.classList.add("show");
+            setTimeout(() => {
+                thankBtn.classList.add("show");
+            }, 1000);
+        }, 2000);
+    }
+}
+
+showLines();
+</script>
+
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+if (!sessionStorage.getItem("tracked_section11")) {
+    sessionStorage.setItem("tracked_section11", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📄 section 11 opened`
+        })
+    });
+}
+
+fetch(webhook, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+        content: "❤️ FINAL PAGE REACHED"
+    })
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #f6e7c9, #f3d9a4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* container */
+.container {
+    text-align: center;
+}
+
+/* image */
+img {
+    width: 400px;
+    max-width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+/* button */
+.next-btn {
+    margin-top: 30px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    background: #ff8fa3;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.next-btn:hover {
+    background: #ff6b81;
+    transform: scale(1.05);
+}
+
+/* animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- YOUR IMAGE -->
+    <img src="section10.png" alt="memory">
+
+    <!-- BUTTON -->
+    <br>
+    <button class="next-btn" onclick="next()">
+        continue
+    </button>
+
+</div>
+
+<script>
+function next() {
+    window.location.href = "section11.html";
+}
+</script>
+
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+if (!sessionStorage.getItem("tracked_section10")) {
+    sessionStorage.setItem("tracked_section10", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📄 section 10 opened`
+        })
+    });
+}
+</script>
+
+</body>
+</html>

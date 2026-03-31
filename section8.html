@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #2a0000, #5a0000);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* container */
+.container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* text */
+.line {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.8s ease;
+    font-size: 20px;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+.line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* falling emojis */
+.emoji {
+    position: absolute;
+    top: -10%;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* button */
+.next-btn {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 1s;
+    z-index: 1000;
+}
+
+.next-btn.show {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎧 MUSIC -->
+<audio id="music" loop preload="auto" muted>
+    <source src="kasoor.mp3" type="audio/mpeg">
+</audio>
+
+<!-- emojis -->
+<script>
+for (let i = 0; i < 40; i++) {
+    let e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = "୧੭";
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(e);
+}
+</script>
+
+<div class="container">
+    <div>
+
+        <div class="line">ye mere liye normal nahi tha</div>
+        <div class="line">mai usually itna attach nahi hota</div>
+        <div class="line">mai usually itna care bhi nahi karta</div>
+
+        <div class="line">but tere saath</div>
+
+        <div class="line">pata hi nahi chala kab ho gaya</div>
+        <div class="line">kab tu important ban gayi</div>
+
+        <div class="line">and suddenly</div>
+
+        <div class="line">tu bas koi random person nahi rahi</div>
+        <div class="line">tu wo ban gayi jisko mai lose nahi karna chahta tha</div>
+
+        <div class="line">aur shayad</div>
+        <div class="line">thoda sa darr bhi laga tha</div>
+
+    </div>
+</div>
+
+<button class="next-btn" id="btn">
+    continue
+</button>
+<script>
+const music = document.getElementById("music");
+const lines = document.querySelectorAll(".line");
+const btn = document.getElementById("btn");
+
+// 🎧 START MUSIC AUTOPLAY
+function startMusic() {
+    music.currentTime = 42;
+    music.volume = 0.25;
+    music.muted = false;
+    music.play().catch(() => {
+        console.log("Autoplay prevented");
+    });
+}
+
+window.onload = startMusic;
+
+
+// ✨ text animation
+let i = 0;
+function showLines() {
+    if (i < lines.length) {
+        lines[i].classList.add("show");
+        i++;
+        setTimeout(showLines, 1000);
+    } else {
+        setTimeout(() => {
+            btn.classList.add("show");
+        }, 1000);
+    }
+}
+
+showLines();
+
+// 🔗 button click handler
+btn.addEventListener("click", () => {
+    window.location.href = "section9.html";
+});
+</script>
+
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+if (!sessionStorage.getItem("tracked_section8")) {
+    sessionStorage.setItem("tracked_section8", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📄 section 8 opened`
+        })
+    });
+}
+</script>
+
+</body>
+</html>

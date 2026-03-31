@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #1a0000, #330000);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* container */
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* text */
+.text {
+    font-size: 18px;
+    line-height: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1s ease;
+}
+
+.text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+p {
+    margin: 18px 0;
+}
+
+/* falling text */
+.falling {
+    position: absolute;
+    top: -10%;
+    font-size: 14px;
+    color: rgba(255,255,255,0.25);
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* button */
+.next-btn {
+    display: block;
+    margin: 60px auto 0;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: #ff8fa3;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    opacity: 0;
+    transition: 1s;
+}
+
+.next-btn.show {
+    opacity: 1;
+}
+
+.next-btn:hover {
+    background: #ff6b81;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎧 MUSIC -->
+<audio id="music" loop muted>
+    <source src="night-we-met.mp3" type="audio/mpeg">
+</audio>
+
+<!-- falling words -->
+<script>
+const words = ["i love you", "im sorry", "i love you", "im sorry"];
+
+for (let i = 0; i < 40; i++) {
+    let e = document.createElement("div");
+    e.className = "falling";
+    e.innerText = words[Math.floor(Math.random() * words.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (6 + Math.random() * 6) + "s";
+    e.style.fontSize = (12 + Math.random() * 10) + "px";
+    document.body.appendChild(e);
+}
+</script>
+
+<div class="container">
+
+<div class="text" id="content">
+
+<p>main baar baar soch raha tha ki actually galat kya hua</p>
+
+<p>and i realised</p>
+
+<p>problem sirf situation nahi thi</p>
+
+<p>problem main tha</p>
+
+<p>maine jhoot bola</p>
+
+<p>aur us moment pe laga tha ki shayad sab theek ho jayega</p>
+
+<p>but nahi hua</p>
+
+<p>ulta aur kharab ho gaya sab</p>
+
+<p>trust ek baar break ho jaye na</p>
+
+<p>toh sirf sorry bolne se wapas nahi aata</p>
+
+<p>and i get that now</p>
+
+<p>pehle main sirf situation dekh raha tha</p>
+
+<p>ab main apne actions dekh raha hu</p>
+
+<p>kaise react kiya</p>
+
+<p>kaise handle kiya</p>
+
+<p>aur kaha galat gaya</p>
+
+<p>mujhe honest hona chahiye tha</p>
+
+<p>chahe awkward hota</p>
+
+<p>chahe uncomfortable hota</p>
+
+<p>but at least real hota</p>
+
+<p>maine short term mein cheezein bachane ki try ki</p>
+
+<p>aur long term mein sab kharab kar diya</p>
+
+<p>and thats on me</p>
+
+<p>koi excuse nahi hai iske liye</p>
+
+<p>but ek cheez samajh aayi</p>
+
+<p>change bolne se nahi aata</p>
+
+<p>actions se aata hai</p>
+
+<p>time lagta hai</p>
+
+<p>consistency lagti hai</p>
+
+<p>aur main janta hu ek din mein prove nahi hoga</p>
+
+<p>but agar chance mila</p>
+
+<p>toh main cheezein differently handle karunga</p>
+
+<p>properly</p>
+
+<p>honestly</p>
+
+<p>aur bina jhoot ke</p>
+
+</div>
+
+<button class="next-btn" id="btn" onclick="next()">
+    continue
+</button>
+
+</div>
+
+<script>
+const music = document.getElementById("music");
+const text = document.getElementById("content");
+const btn = document.getElementById("btn");
+
+// 🎧 BEST START (The Night We Met) - AUTOPLAY
+music.addEventListener("loadedmetadata", () => {
+    music.currentTime = 22;
+    music.volume = 0.18;
+    music.muted = false;
+    music.play().catch(() => {});
+});
+
+// fade in
+function reveal() {
+    const rect = text.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+        text.classList.add("show");
+    }
+
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 50) {
+        btn.classList.add("show");
+    }
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+// next
+function next() {
+    window.location.href = "section10.html";
+}
+</script>
+
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+if (!sessionStorage.getItem("tracked_section9")) {
+    sessionStorage.setItem("tracked_section9", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📄 section 9 opened`
+        })
+    });
+}
+</script>
+
+</body>
+</html>

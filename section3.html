@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #000000, #0f0f1a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* important */
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* container */
+.container {
+    max-width: 650px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 20px;
+
+    background: rgba(0, 0, 0, 0.85);
+    box-shadow: 0 0 40px rgba(255,255,255,0.05);
+
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* text */
+.text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f1f1f1;
+    margin-bottom: 30px;
+}
+
+/* button */
+button {
+    display: block;
+    margin: auto;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="text">
+        main janta hu maine kya kiya and i know sirf sorry bolne se kuch fix nahi hota.<br><br>
+
+        real problem ye nahi tha ki kya hua, problem ye tha ki maine jhoot bola and i broke your trust. and i get that now.<br><br>
+
+        main ye nahi bolunga ki ek din mein sab theek ho jayega.<br><br>
+
+        but yeah, i will change. aur bolke nahi, i'll prove it.<br><br>
+
+        slow hi sahi, but i'll do it right.<br><br>
+
+        and jo bhi tha na humare beech, it was real. tu bhi jaanti hai, i know it too.<br><br>
+
+        warna itna matter hi nahi karta.
+    </div>
+
+    <button onclick="next()">continue</button>
+
+</div>
+
+<script>
+function next() {
+    window.location.href = "section4.html";
+}
+</script>
+
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+if (!sessionStorage.getItem("tracked_section3")) {
+    sessionStorage.setItem("tracked_section3", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📄 section 3 opened`
+        })
+    });
+}
+</script>
+
+</body>
+</html>

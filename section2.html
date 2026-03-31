@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #1a1a2e, #2b2b5a);
+    color: white;
+    overflow: hidden;
+}
+
+/* ðŸ’• floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.2);
+    font-size: 18px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* ðŸŒ« card */
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 50px 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.08);
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.text {
+    font-size: 18px;
+    line-height: 1.9;
+    min-height: 150px;
+}
+
+/* ðŸ”˜ button */
+button {
+    margin-top: 30px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: #1a1a2e;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ðŸ’• floating hearts -->
+<div class="heart" style="left:10%;">â¤</div>
+<div class="heart" style="left:30%; animation-delay:1s;">â¤</div>
+<div class="heart" style="left:50%; animation-delay:2s;">â¤</div>
+<div class="heart" style="left:70%; animation-delay:3s;">â¤</div>
+<div class="heart" style="left:90%; animation-delay:4s;">â¤</div>
+
+<div class="container">
+    <div id="text" class="text"></div>
+    <button onclick="next()">continue</button>
+</div>
+
+<script>
+// âœ¨ typing text (your style)
+const message = `main yahan kuch force karne nahi aaya
+
+na tujhe convince karne
+na kuch change karne
+
+tu chahe toh yahin se close kar sakti hai
+main samajh jaunga
+
+bas agar tu rukti hai
+
+toh main sirf honestly baat karunga`;
+
+let i = 0;
+
+function typeText() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += 
+            message[i] === "\n" ? "<br>" : message[i];
+        i++;
+        setTimeout(typeText, 25);
+    }
+}
+
+typeText();
+
+// ðŸ”— go to section 3
+function next() {
+    window.location.href = "section3.html";
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>one last read</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a0a0a;
+    color: white;
+    overflow: hidden;
+    transition: opacity 0.4s ease;
+}
+body.fade-out { opacity: 0; }
+
+/* 💬 background text */
+.bg-text {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    transform: rotate(-25deg);
+    font-size: 16px;
+    color: rgba(255,255,255,0.12);
+    line-height: 2;
+    white-space: pre;
+    pointer-events: none;
+}
+
+/* 🌫 card */
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 50px 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    background: rgba(0,0,0,0.6);
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.text {
+    font-size: 18px;
+    line-height: 1.9;
+    min-height: 150px;
+}
+
+/* 🔘 button */
+button {
+    margin-top: 30px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-text" id="bg"></div>
+
+<div class="container">
+    <div id="text" class="text"></div>
+    <button onclick="next()">i’m here</button>
+</div>
+
+<script>
+// 🔥 background pattern
+let pattern = "";
+for (let i = 0; i < 80; i++) {
+    pattern += "love you   love you   love you   love you   love you\n";
+}
+document.getElementById("bg").innerText = pattern;
+
+// ✨ typing effect
+const message = `i dont know if youll read this
+
+but if youre here
+maybe that means something
+
+no pressure
+just if you want to`;
+
+let i = 0;
+function typeText() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += 
+            message[i] === "\n" ? "<br>" : message[i];
+        i++;
+        setTimeout(typeText, 25);
+    }
+}
+typeText();
+
+// 🔗 smooth go to section 2
+function next() {
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+        window.location.href = "section2.html";
+    }, 400);
+}
+</script>
+
+<!-- 👀 DISCORD TRACKING (ADD THIS IN ALL PAGES) -->
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+// track once per page load
+if (!sessionStorage.getItem("tracked_index")) {
+    sessionStorage.setItem("tracked_index", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `👀 OPENED
+
+📄 index
+🕒 ${new Date().toLocaleString()}
+📱 ${navigator.userAgent}`
+        })
+    });
+}
+
+// ⏱️ time spent
+let start = Date.now();
+window.addEventListener("beforeunload", () => {
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `⏱️ index time: ${Math.floor((Date.now()-start)/1000)}s`
+        })
+    });
+});
+</script>
+
+</body>
+</html>

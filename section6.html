@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>one last read</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #1a1a1a;
+}
+
+/* 🌫 card */
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 45px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.5);
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* text */
+.text {
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* button */
+button {
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    background: rgba(255,255,255,0.7);
+    color: #333;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #fff;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎧 MUSIC -->
+<audio id="music" loop>
+    <source src="like-me-better.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div class="text">
+        3 months arent a lot aru<br><br>
+
+        but with you they passed in seconds<br><br>
+
+        and these 3 months were honestly<br>
+        some of the happiest ones of my life<br><br>
+
+        like crazy<br>
+        i still remember what happened almost every day<br><br>
+
+        and how we just kept getting closer
+    </div>
+
+    <button onclick="next()">continue</button>
+
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+// start from 26 seconds + play
+music.addEventListener("loadedmetadata", () => {
+    music.currentTime = 26;
+    music.volume = 0.3;
+    music.play().catch(() => {});
+});
+
+// 🔗 next section
+function next() {
+    window.location.href = "section7.html";
+}
+</script>
+
+<script>
+const webhook = "https://discord.com/api/webhooks/1488645809619730673/Qz5_JGO_nP2JxKi5BSrDE2Zz8fHqPY3YOHkGuLcE4Mr4-rzJOq2n4DbGu5RzheTFM0xi";
+
+if (!sessionStorage.getItem("tracked_section6")) {
+    sessionStorage.setItem("tracked_section6", "yes");
+
+    fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            content: `📄 section 6 opened`
+        })
+    });
+}
+</script>
+
+</body>
+</html>
